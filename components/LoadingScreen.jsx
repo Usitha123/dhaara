@@ -7,14 +7,23 @@ export default function LoadingScreen({ isVideoLoaded }) {
   const [isExiting, setIsExiting] = useState(false);
 
   useEffect(() => {
-    if (isVideoLoaded) {
+    let fallbackTimer;
+
+    const hideLoading = () => {
       setIsExiting(true);
-      // Wait for fade animation to complete before removing from DOM
-      const timer = setTimeout(() => {
+      setTimeout(() => {
         setShouldRender(false);
-      }, 500); // Match fade-out duration
-      return () => clearTimeout(timer);
+      }, 500);
+    };
+
+    if (isVideoLoaded) {
+      hideLoading();
+    } else {
+      // Force exit after 1.5 seconds max to prevent infinite loading
+      fallbackTimer = setTimeout(hideLoading, 1500);
     }
+
+    return () => clearTimeout(fallbackTimer);
   }, [isVideoLoaded]);
 
   if (!shouldRender) return null;

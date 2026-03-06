@@ -60,7 +60,8 @@ export default function AboutSection() {
               loop
               muted
               playsInline
-              preload="metadata"
+              preload="none"
+              poster="/assets/Background.webp"
             >
               <source src={aboutVideo} type="video/mp4" />
             </video>

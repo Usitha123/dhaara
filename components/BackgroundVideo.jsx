@@ -34,7 +34,7 @@ export default function BackgroundVideo({ bgVideo, mobileBackground, onLoadedDat
         playsInline
         preload="none"
         poster={mobileBackground}
-        onLoadedData={onLoadedData}
+        onCanPlay={onLoadedData}
         className="hidden md:block fixed inset-0 w-full h-full object-cover"
       >
         <source src={bgVideo} type="video/mp4" />
