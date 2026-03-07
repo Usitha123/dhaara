@@ -1,6 +1,7 @@
 "use client";
 import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
+import Link from "next/link";
 const ticketImg1 = '/assets/Ticket Images/T1500.svg';
 const ticketImg2 = '/assets/Ticket Images/T2000.svg';
 const ticketImg3 = '/assets/Ticket Images/T3000.svg';
@@ -104,11 +105,12 @@ const Tickets = () => {
               ))}
             </div>
 
-            <button className="w-full md:w-auto bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white font-black px-16 py-5 rounded-full transition-all transform hover:scale-105 shadow-lg shadow-amber-500/20 uppercase tracking-widest text-lg disabled:grayscale disabled:opacity-50"
-              disabled={ticketData.every(t => t.percentage === 100)}
-            >
-              Get Tickets
-            </button>
+            <Link href="/booking">
+              <button className="w-full md:w-auto bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white font-black px-16 py-5 rounded-full transition-all transform hover:scale-105 shadow-lg shadow-amber-500/20 uppercase tracking-widest text-lg disabled:grayscale disabled:opacity-50"
+                disabled={ticketData.every(t => t.percentage === 100)}
+              >
+                Get Tickets
+              </button></Link>
           </div>
         </div>
       </div>
